@@ -1,5 +1,11 @@
 # 🧠 CAIOS — Claude AI Operating System
 
+[![Tests](https://github.com/abanobsheref216-dot/caios/actions/workflows/test.yml/badge.svg)](https://github.com/abanobsheref216-dot/caios/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![GitHub stars](https://img.shields.io/github/stars/abanobsheref216-dot/caios?style=social)](https://github.com/abanobsheref216-dot/caios/stargazers)
+
 **Turn Claude from a chat window into an operating system that remembers, learns, and executes.**
 
 CAIOS is a personal AI operating system built on top of Claude, [Obsidian](https://obsidian.md), and the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). It gives Claude a persistent memory, a control dashboard, a real approval-gated publishing pipeline, a notification system that reaches your phone, and an optional multi-agent "Brain" that can delegate work to other AI coding tools. It was built and battle-tested over 22 real sessions — not a scaffold, a running system.
@@ -73,9 +79,11 @@ Want to fix something, extend a connector, or run your own modified copy? See [`
 
 This project has a [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you're expected to uphold it.
 
+Found a security issue instead? See [`SECURITY.md`](SECURITY.md) — please don't open a public issue for it.
+
 ## Installer
 
-Want to hand CAIOS to someone non-technical? `installer/` has a PowerShell installer + an Inno Setup script that compiles into a single Windows `.exe`: it downloads the project, creates a desktop shortcut to the dashboard, and opens a step-by-step welcome page explaining what CAIOS is and how it works. See [`installer/README.md`](installer/README.md).
+Want to hand CAIOS to someone non-technical? `installer/` has a PowerShell installer + an Inno Setup script that compiles into a single Windows `.exe`: it downloads the project, creates a desktop shortcut to the dashboard, and opens a step-by-step welcome page explaining what CAIOS is and how it works. A GitHub Actions workflow builds `CAIOS-Setup.exe` automatically and attaches it to every tagged release — check the [Releases page](../../releases) for the latest one. See [`installer/README.md`](installer/README.md) for details.
 
 ## License
 
