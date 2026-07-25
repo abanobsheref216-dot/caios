@@ -1,0 +1,42 @@
+name: release
+
+# Builds installer/CAIOS-Setup.exe with Inno Setup on a Windows runner and
+# attaches it to the GitHub Release automatically. No local Windows machine
+# needed — push a tag like v1.0.0 and this does the rest.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc "installer\caios-installer.iss"
+
+      - name: Verify output exists
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "installer\Output\CAIOS-Setup.exe")) {
+            Write-Error "CAIOS-Setup.exe was not produced"
+            exit 1
+          }
+
+      - name: Create release with installer attached
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/Output/CAIOS-Setup.exe
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
