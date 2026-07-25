@@ -11,7 +11,7 @@
 #define MyAppName "CAIOS"
 #define MyAppVersion "1.0"
 #define MyAppPublisher "Abanob Sheref"
-#define MyAppURL "https://github.com/abanobsheref216/caios"
+#define MyAppURL "https://github.com/abanobsheref216-dot/caios"
 
 [Setup]
 AppId={{B4E1B4F1-CA10-4A15-9E5B-CA105CA105CA}

@@ -4,7 +4,7 @@
 
 CAIOS is a personal AI operating system built on top of Claude, [Obsidian](https://obsidian.md), and the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). It gives Claude a persistent memory, a control dashboard, a real approval-gated publishing pipeline, a notification system that reaches your phone, and an optional multi-agent "Brain" that can delegate work to other AI coding tools. It was built and battle-tested over 22 real sessions — not a scaffold, a running system.
 
-> 📖 Built and maintained by [Abanob Sheref](https://github.com/abanobsheref216). Contributions, forks, and modified copies are welcome — see [Contributing](#contributing) below.
+> 📖 Built and maintained by [Abanob Sheref](https://github.com/abanobsheref216-dot). Contributions, forks, and modified copies are welcome — see [Contributing](#contributing) below.
 
 ---
 
@@ -46,7 +46,7 @@ Full design rationale, the decisions that shaped it, and the failure modes it wa
 ## Quickstart
 
 ```powershell
-git clone https://github.com/abanobsheref216/caios.git
+git clone https://github.com/abanobsheref216-dot/caios.git
 cd caios
 npm install
 npm run mode              # are your other AI tools reachable? solo/team/blocked

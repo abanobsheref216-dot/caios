@@ -2,7 +2,7 @@
   "name": "caios",
   "version": "1.0.0",
   "description": "CAIOS — Claude AI Operating System. Personal AI operating system built on Claude, Obsidian, and MCP.",
-  "author": "Abanob Sheref (https://github.com/abanobsheref216)",
+  "author": "Abanob Sheref (https://github.com/abanobsheref216-dot)",
   "license": "MIT",
   "private": true,
   "type": "module",

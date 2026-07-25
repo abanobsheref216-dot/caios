@@ -17,7 +17,7 @@ CAIOS — Windows Installer
 
 param(
     [string]$InstallDir = "$env:USERPROFILE\caios-workspace",
-    [string]$RepoUrl = "https://github.com/abanobsheref216/caios",
+    [string]$RepoUrl = "https://github.com/abanobsheref216-dot/caios",
     [string]$Branch = "main"
 )
 

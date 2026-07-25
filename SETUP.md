@@ -17,7 +17,7 @@ Estimated time: 20–30 minutes.
 ## 1. Clone and install
 
 ```powershell
-git clone https://github.com/abanobsheref216/caios.git
+git clone https://github.com/abanobsheref216-dot/caios.git
 cd caios
 npm install
 ```

@@ -45,3 +45,8 @@ vault/_test-sandbox/
 # Installer build output
 installer/*.exe
 installer/Output/
+
+# Vendor binaries — official third-party tools, not part of CAIOS
+bin/github-mcp-server.exe
+bin/README.md
+bin/LICENSE
