@@ -1,0 +1,23 @@
+{
+  "_comment": "شكل response بتاع Brave news search. ⚠️ الفرق المهم عن الـ web: النتايج تحت `results` مباشرة، مش تحت `web.results`. الفرق ده مش واضح من اسم الـ endpoint — ولو الـ parser افترض شكل واحد، النوع التاني بيرجّع صفر نتايج بالسكوت. ده سبب وجود الـ fixture ده منفصل.",
+  "type": "news",
+  "query": { "original": "anthropic claude" },
+  "results": [
+    {
+      "title": "Anthropic releases new Claude models",
+      "url": "https://news.example.com/anthropic-claude-release",
+      "description": "The company announced updates across its model lineup.",
+      "age": "2 hours ago",
+      "page_age": "2026-07-19T08:30:00Z",
+      "meta_url": { "hostname": "news.example.com" }
+    },
+    {
+      "title": "أنثروبيك تطلق تحديثات جديدة",
+      "url": "https://arabic-news.example/anthropic-update",
+      "description": "الشركة أعلنت عن تحديثات في مجموعة النماذج بتاعتها.",
+      "age": "5 hours ago",
+      "page_age": "2026-07-19T05:00:00Z",
+      "meta_url": { "hostname": "arabic-news.example" }
+    }
+  ]
+}

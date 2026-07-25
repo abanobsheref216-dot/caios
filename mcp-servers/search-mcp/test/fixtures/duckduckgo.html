@@ -1,0 +1,110 @@
+<!--
+  ⚠️⚠️ FIXTURE غير متحقق منه ⚠️⚠️
+
+  الملف ده **مكتوب من الذاكرة**، مش متنزّل من صفحة DuckDuckGo حقيقية.
+  الـ sandbox اللي اتكتب فيه محجوب عن الإنترنت (curl → 000 للأربع محركات).
+
+  يعني: الاختبارات اللي ماشية عليه بتثبت إن الـ parser بيعمل اللي إحنا
+  متوقعينه — **مش** إنه بيقرا DuckDuckGo الحقيقي. ده بالظبط الفخ اللي
+  درس سيشن 06 حذّر منه، وإحنا بنسمّيه بدل ما نتظاهر إنه محلول.
+
+  ─── إزاي تصلّح ده (خطوة واحدة، من ويندوز) ─────────────────────────────
+      cd D:\caios-workspace\mcp-servers\search-mcp
+      node capture-fixtures.js
+
+  ده بينزّل الصفحة الحقيقية ويكتب فوق الملف ده، وبيقولك لو الـ parser
+  لقى نتايج فيها ولا لأ. بعدها غيّر `confidence` في providers/duckduckgo.js
+  من "unverified" لـ "verified".
+
+  ─── الفخاخ اللي الـ fixture ده بيغطيها عن قصد ─────────────────────────
+  - إعلان (result--ad) في الأول — لازم يتشال
+  - لينك y.js مالوش uddg — لازم يتشال
+  - كل الـ URLs ملفوفة في redirect بتاع /l/?uddg= — لازم تتفك
+  - snippets فيها <b> و entities مضاعفة
+  - ترتيب attributes مختلف بين نتيجة والتانية (href قبل class والعكس)
+  - نتيجة من غير snippet خالص
+  - عربي في العنوان والوصف
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head><title>model context protocol at DuckDuckGo</title></head>
+<body>
+<div class="results">
+
+  <div class="result results_links results_links_deep result--ad result--ad--small">
+    <div class="links_main">
+      <a class="result__a" href="//duckduckgo.com/y.js?ad_provider=bing&amp;u3=https%3A%2F%2Fexample-ad.com">
+        Sponsored &mdash; Buy MCP Hosting
+      </a>
+      <a class="result__snippet" href="//duckduckgo.com/y.js?x=1">Best <b>MCP</b> hosting deals.</a>
+    </div>
+  </div>
+
+  <div class="result results_links results_links_deep web-result">
+    <div class="links_main links_deep result__body">
+      <h2 class="result__title">
+        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fmodelcontextprotocol.io%2Fintroduction&amp;rut=abc123">
+          Introduction &#8212; Model Context Protocol
+        </a>
+      </h2>
+      <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fmodelcontextprotocol.io%2Fintroduction&amp;rut=abc123">
+        <b>MCP</b> is an open protocol that standardizes how applications provide context to LLMs. Think of it as a USB-C port for AI &amp;#39;applications&amp;#39;.
+      </a>
+      <div class="result__extras">
+        <span class="result__url__domain">modelcontextprotocol.io</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="result results_links results_links_deep web-result">
+    <div class="links_main">
+      <h2 class="result__title">
+        <a href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers%3Futm_source%3Dddg" class="result__a" rel="nofollow">
+          GitHub - modelcontextprotocol/servers: Model Context Protocol Servers
+        </a>
+      </h2>
+      <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers">
+        A collection of <b>reference implementations</b> for the Model Context Protocol &amp; community-built servers.
+      </a>
+    </div>
+  </div>
+
+  <div class="result results_links results_links_deep web-result">
+    <div class="links_main">
+      <h2 class="result__title">
+        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fmodel-context-protocol">
+          Introducing the Model Context Protocol \ Anthropic
+        </a>
+      </h2>
+      <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.anthropic.com%2Fnews%2Fmodel-context-protocol">
+        Today we&amp;#39;re open-sourcing the Model Context Protocol (MCP), a new standard for connecting AI assistants to the systems where data lives.
+      </a>
+    </div>
+  </div>
+
+  <div class="result results_links results_links_deep web-result">
+    <div class="links_main">
+      <h2 class="result__title">
+        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Farabic-tech-blog.example%2Fmcp-%25D8%25B4%25D8%25B1%25D8%25AD">
+          شرح Model Context Protocol بالعربي &#8212; دليل عملي
+        </a>
+      </h2>
+      <a class="result__snippet" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Farabic-tech-blog.example%2Fmcp">
+        إزاي تبني <b>MCP server</b> من الصفر بالـ Node.js &#8212; شرح خطوة بخطوة على الأقل في 20 دقيقة.
+      </a>
+    </div>
+  </div>
+
+  <div class="result results_links results_links_deep web-result">
+    <div class="links_main">
+      <h2 class="result__title">
+        <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.org%2Fno-snippet-page">
+          A page with no snippet at all
+        </a>
+      </h2>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

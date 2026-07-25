@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أهلاً بك في CAIOS</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --text: #e8e8ec; --dim: #9098a8;
+    --accent: #7c9eff; --accent2: #7fd8a0; --border: #262b36;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f7fb; --card:#ffffff; --text:#1a1d24; --dim:#666f80; --border:#e4e7ee; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.7; padding: 0 0 60px;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 32px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--bg); z-index: 10;
+  }
+  .brand { font-weight: 800; font-size: 20px; display:flex; gap:10px; align-items:center; }
+  .brand span.mark { font-size: 26px; }
+  button.lang {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  }
+  .hero { text-align: center; padding: 48px 24px 24px; max-width: 720px; margin: 0 auto; }
+  .hero h1 { font-size: 32px; margin-bottom: 8px; }
+  .hero p { color: var(--dim); font-size: 16px; }
+  .steps { max-width: 780px; margin: 24px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 18px; }
+  .step {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 26px; display: flex; gap: 18px; align-items: flex-start;
+  }
+  .num {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #10131a; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--dim); font-size: 14.5px; }
+  .step code {
+    background: rgba(127,127,127,.15); padding: 2px 7px; border-radius: 6px;
+    font-family: "Cascadia Code", Consolas, monospace; font-size: 13px;
+  }
+  .cta { max-width: 780px; margin: 32px auto; padding: 0 24px; text-align: center; }
+  .cta a {
+    display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #10131a; font-weight: 700; padding: 14px 28px; border-radius: 12px;
+    text-decoration: none; margin: 6px;
+  }
+  .cta a.ghost {
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+  }
+  .footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
+  [data-en] { display: none; }
+  body.en [data-ar] { display: none; }
+  body.en [data-en] { display: block; }
+  body.en { direction: ltr; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="mark">⬢</span> CAIOS</div>
+    <button class="lang" onclick="toggleLang()">EN / AR</button>
+  </div>
+
+  <div class="hero">
+    <h1 data-ar>أهلاً بيك في CAIOS 👋</h1>
+    <h1 data-en>Welcome to CAIOS 👋</h1>
+    <p data-ar>مش Claude عادي — نظام تشغيل كامل مبني حواليه: بيتذكر، بيراقب نفسه، وبيطلب إذنك قبل أي حاجة حساسة.</p>
+    <p data-en>Not just Claude — a full operating system built around it: it remembers, watches its own health, and asks before anything sensitive.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h3 data-ar>🧠 الذاكرة</h3>
+        <h3 data-en>🧠 Memory</h3>
+        <p data-ar>كل محادثة عادية بتبدأ من صفر. CAIOS بيحتفظ بذاكرة حقيقية في <code>vault/</code> (قاعدة معرفة Obsidian) و<code>memory/context.md</code> — وبيتحكم في حجمها بميزانية توكنز مقاسة، مش متخمّنة.</p>
+        <p data-en>A normal chat starts from zero every time. CAIOS keeps a real memory in <code>vault/</code> (an Obsidian knowledge base) and <code>memory/context.md</code> — and controls its size with a measured token budget, not a guess.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3 data-ar>🏗️ الداشبورد</h3>
+        <h3 data-en>🏗️ The Dashboard</h3>
+        <p data-ar>شورت كات "CAIOS Dashboard" على سطح مكتبك بيفتح لوحة تحكم محلية على <code>localhost:4590</code> — حالة كل أداة، الاتصالات، المهام المجدولة، والإشعارات، في مكان واحد.</p>
+        <p data-en>The "CAIOS Dashboard" shortcut on your desktop opens a local control panel at <code>localhost:4590</code> — every tool's status, connectors, scheduled tasks, and notifications, in one place.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3 data-ar>🔒 بوابة الموافقة</h3>
+        <h3 data-en>🔒 The Approval Gate</h3>
+        <p data-ar>مفيش نشر أو إجراء حساس من غير ما تشوفه وتوافق عليه صراحة — مسجّل في ملف، مش مجرد تعليمة في البرومبت.</p>
+        <p data-en>Nothing sensitive gets published without you seeing it and approving explicitly — enforced in a file, not just a prompt instruction.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h3 data-ar>🔔 الإشعارات</h3>
+        <h3 data-en>🔔 Notifications</h3>
+        <p data-ar>حاجة محتاجة قرارك؟ بتوصلك على الداشبورد وعلى سلاك (لو ربطته) — مش بس لما تفتح المحادثة بالصدفة.</p>
+        <p data-en>Something needs your call? It reaches the dashboard and Slack (if connected) — not just whenever you happen to open the chat.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h3 data-ar>👥 الفريق (اختياري)</h3>
+        <h3 data-en>👥 The Team (optional)</h3>
+        <p data-ar>لو بتستخدم أدوات AI تانية للكود، CAIOS يقدر يوزّع عليها الشغل بملكية مسارات واضحة وبوابة مراجعة — بدل ما تنسخ السياق يدوي بين الأدوات.</p>
+        <p data-en>If you use other AI coding tools, CAIOS can delegate work to them with clear path ownership and a review gate — instead of manually copying context between tools.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <a href="http://localhost:4590" target="_blank" data-ar>افتح الداشبورد الآن</a>
+    <a href="http://localhost:4590" target="_blank" data-en>Open the dashboard now</a>
+    <a class="ghost" href="../SETUP.md" data-ar>اقرأ دليل الإعداد الكامل</a>
+    <a class="ghost" href="../SETUP.md" data-en>Read the full setup guide</a>
+  </div>
+
+  <div class="footer">
+    <p data-ar>مشروع مفتوح المصدر بناه <b>Abanob Sheref</b>. عايز تساهم أو تعمل نسخة معدّلة؟ شوف <code>CONTRIBUTING.md</code>.</p>
+    <p data-en>Open source, built by <b>Abanob Sheref</b>. Want to contribute or run a modified copy? See <code>CONTRIBUTING.md</code>.</p>
+  </div>
+
+<script>
+function toggleLang() {
+  document.body.classList.toggle('en');
+  document.documentElement.setAttribute('lang', document.body.classList.contains('en') ? 'en' : 'ar');
+  document.documentElement.setAttribute('dir', document.body.classList.contains('en') ? 'ltr' : 'rtl');
+}
+</script>
+</body>
+</html>

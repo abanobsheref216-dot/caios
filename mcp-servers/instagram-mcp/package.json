@@ -1,0 +1,20 @@
+{
+  "name": "instagram-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for Instagram (Graph API read + analytics → Obsidian) — CAIOS",
+  "type": "module",
+  "main": "index.js",
+  "_fallback_note": "فيه fallback بيقرا الصفحة العامة من غير توكن، بس **مقفول افتراضياً** ومحتاج IG_ALLOW_PUBLIC=1. بيجيب البروفايل بس — المنشورات والإحصائيات والتعليقات محتاجة توكن ومفيش بديل ليها عن قصد: بيانات نص مليانة أخطر من رسالة خطأ واضحة.",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test/test-api.js && node test/test-note.js && node test/test-resolve.js",
+    "dogfood": "node dogfood.js",
+    "resolve": "node resolve-account.js"
+  },
+  "dependencies": {
+    "@caios/shared": "*",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

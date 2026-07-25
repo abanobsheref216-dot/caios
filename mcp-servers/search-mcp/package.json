@@ -1,0 +1,19 @@
+{
+  "name": "search-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for web search (DuckDuckGo / Brave / Google CSE) — CAIOS",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test/test-providers.js && node test/test-search.js && node test/test-note.js",
+    "dogfood": "node dogfood.js",
+    "capture": "node capture-fixtures.js"
+  },
+  "dependencies": {
+    "@caios/shared": "*",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

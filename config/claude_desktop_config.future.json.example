@@ -1,0 +1,20 @@
+{
+  "_comment": "مرجع للسيشنز الجاية — متنسخش الملف ده دلوقتي. كل server هنا لسه مش متبني. ضيف الـ block بتاع كل server للـ claude_desktop_config.json الحقيقي لما تخلص بناءه واختباره.",
+  "_sessions": {
+    "youtube": "SESSION_05-06",
+    "search": "SESSION_07-08",
+    "social": "SESSION_09-13"
+  },
+  "_youtube_note": "✅ youtube اتبنى في SESSION_05 — الـ block بتاعه اتنقل للـ claude_desktop_config.json الحقيقي. مبيحتاجش API key: الـ transcripts بتيجي من timedtext مش من Data API v3 (اللي مبيديش transcripts أصلاً — الـ captions endpoint بيطلب OAuth من صاحب القناة).",
+  "_search_note": "✅ search اتبنى في SESSION_07 — الـ block بتاعه اتنقل للـ claude_desktop_config.json الحقيقي. ⚠️ مبيحتاجش أي مفتاح عشان يشتغل: بيستخدم DuckDuckGo افتراضياً. المفاتيح **ترقية اختيارية** — أول ما BRAVE_API_KEY أو مفاتيح جوجل تتحط في الـ env بتاع الـ block، الـ server بيترقّى لوحده من غير تعديل كود. Brave مُرشَّح على جوجل: مفتاح واحد بدل اتنين، 2000 بحث/شهر بدل 100/يوم، وعنده بحث أخبار حقيقي.",
+  "mcpServers": {
+    "social": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/social-mcp/index.js"],
+      "env": {
+        "INSTAGRAM_ACCESS_TOKEN": "YOUR_TOKEN_HERE",
+        "LINKEDIN_ACCESS_TOKEN": "YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}

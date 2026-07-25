@@ -1,0 +1,21 @@
+{
+  "name": "linkedin-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for LinkedIn (نشر بموافقة + بروفايل → Obsidian) — CAIOS",
+  "type": "module",
+  "main": "index.js",
+  "_scope_note": "🔴 السكوب مصغّر عن قصد. مفيش get_feed ولا get_analytics — الاتنين مستحيلين رسمياً في 2026: `r_member_social` صلاحية مقفولة (LinkedIn مش بتستقبل طلبات عليها)، و Community Management API محتاج كيان قانوني مسجّل. tool بترجّع 403 للأبد أسوأ من tool مش موجودة.",
+  "_fallback_note": "مفيش fallback عام هنا — عكس instagram-mcp. LinkedIn أعنف في حظر الـ scraping، والأهم إن الحاجة الوحيدة الممكنة هنا هي النشر، وأسوأ حالة فيها منشور غلط على الملأ مش رقم غلط في note.",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test/test-api.js && node test/test-note.js && node test/test-client.js",
+    "dogfood": "node dogfood.js",
+    "resolve": "node resolve-urn.js"
+  },
+  "dependencies": {
+    "@caios/shared": "*",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

@@ -1,0 +1,47 @@
+# Secrets — never commit real credentials
+config/.env
+*.env
+config/claude_desktop_config.json
+config/claude_desktop_config.MERGED.json
+config/claude_desktop_config.local.json
+claude_desktop_config.MERGED.json
+*token*.json
+*secret*
+*credentials*
+
+# Personal working state — every user builds their own
+memory/context.md
+memory/preferences.md
+TASKS.md
+vault/**/*.md
+!vault/README.md
+!vault/templates/**
+brain/MASTER.md.local
+.dashboard-payload.json
+
+# Node
+node_modules/
+*/node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Obsidian
+vault/.obsidian/workspace.json
+vault/.trash/
+
+# Test artifacts / scratch
+*.log
+tmp/
+vault/_test-sandbox/
+
+# Backups this project's own tools generate (git history covers these)
+*.original.md
+*.pre-*.md
+*.pre-*.json
+
+# Installer build output
+installer/*.exe
+installer/Output/

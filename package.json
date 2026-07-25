@@ -1,0 +1,59 @@
+{
+  "name": "caios",
+  "version": "1.0.0",
+  "description": "CAIOS — Claude AI Operating System. Personal AI operating system built on Claude, Obsidian, and MCP.",
+  "author": "Abanob Sheref (https://github.com/abanobsheref216)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "mcp-servers/*"
+  ],
+  "_overrides_note": "zod-to-json-schema 3.24+ بيعمل `import 'zod/v3'` عشان يدعم zod v4 — والمسار ده **مش موجود في zod v3**، فـ Node 24 بيرميه كـ directory import ويرفضه. التركيبتين الصح: (zod 3.x + z-t-j-s 3.23.x) أو (zod 4.x + 3.24+). بنثبّت على الأولى لأن MCP SDK متبنية عليها. ~3.23.0 بيسمح بـ patches بس — ^3.23.0 كان هيرجع يجيب 3.24. ⚠️ لازم تمسح كل الـ node_modules **المتداخلة** كمان مش الـ root بس، وإلا npm بيشوف الـ workspace متسطّب وبيسيبه.",
+  "overrides": {
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "~3.23.0"
+  },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "test:shared": "npm test -w @caios/shared",
+    "test:obsidian": "npm test -w obsidian-mcp",
+    "test:youtube": "npm test -w youtube-mcp",
+    "test:search": "npm test -w search-mcp",
+    "test:research": "npm test -w research-mcp",
+    "test:instagram": "npm test -w instagram-mcp",
+    "test:linkedin": "npm test -w linkedin-mcp",
+    "dashboard": "node bin/build-dashboard.js .dashboard-payload.json",
+    "context": "node bin/build-context.js",
+    "context:write": "node bin/build-context.js --write",
+    "project:new": "node bin/new-project.js",
+    "project:context": "node bin/project-context.js",
+    "projects": "node bin/project-context.js",
+    "projects:index": "node bin/project-context.js --index-only",
+    "integration": "node bin/integration.js",
+    "qa": "node bin/qa.js",
+    "dogfood:search": "npm run dogfood -w search-mcp",
+    "dogfood:research": "npm run dogfood -w research-mcp",
+    "dogfood:instagram": "npm run dogfood -w instagram-mcp",
+    "dogfood:linkedin": "npm run dogfood -w linkedin-mcp",
+    "ig:resolve": "npm run resolve -w instagram-mcp",
+    "li:resolve": "npm run resolve -w linkedin-mcp",
+    "capture:search": "npm run capture -w search-mcp",
+    "team": "node bin/team.js",
+    "team:doctor": "node bin/team.js doctor",
+    "team:clean": "node bin/team.js clean",
+    "mode": "node bin/mode.js",
+    "dashboard:control": "node bin/dashboard-control.js",
+    "test:compress": "node shared/test/test-compress.mjs",
+    "test:workers": "node shared/test/test-worker-registry.mjs",
+    "compress": "node bin/compress.js",
+    "test:tooltip": "node shared/test/test-tooltip.mjs",
+    "test:notifications": "node shared/test/test-notifications.mjs",
+    "notify": "node bin/notify.js",
+    "test:externalize": "node shared/test/test-externalize.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

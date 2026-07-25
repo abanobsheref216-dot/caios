@@ -1,0 +1,47 @@
+name: tests
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      # ci بيلتزم بالـ lockfile بالحرف — أدق من install للـ CI
+      - run: npm ci
+
+      # كل الـ workspaces: shared + obsidian-mcp + youtube-mcp
+      - run: npm test
+
+  # الاختبارات كلها offline بالتصميم — الشغل ده بيتأكد إن ده فضل صح.
+  # لو حد ضاف اختبار بينده يوتيوب فعلاً، هيقع هنا مش عند المستخدم.
+  no-network-in-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: الاختبارات لازم تعدّي من غير DNS
+        run: |
+          # بنقفل الـ DNS بالكامل: أي fetch حقيقي هيفشل
+          sudo sh -c 'echo "0.0.0.0 www.youtube.com youtube.com youtu.be" >> /etc/hosts'
+          npm test

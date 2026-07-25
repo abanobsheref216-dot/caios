@@ -1,0 +1,36 @@
+{
+  "_وصف": "خطة فريق — انسخها وعدّلها. شغّلها بـ: npm run team -- plan config/team-plan.example.json",
+  "_قواعد": [
+    "كل ملف لعامل واحد بس — التصادم بيوقف التشغيل قبل ما يبدأ",
+    "الملفات الحسّاسة (shared/ · bin/ · memory/ · config/ · أي حاجة فيها token) بيقراها Claude بعينه",
+    "الباقي بيعدّي بفحص الملكية + الاختبارات — وده اللي بيوفّر التوكنز",
+    "`context` بيتقص عند 40 سطر — متلزقش الذاكرة كلها"
+  ],
+
+  "taskId": "example-task",
+  "project": null,
+
+  "assignments": [
+    {
+      "worker": "codex",
+      "task": "اكتب دالة تحسب متوسط التفاعل لقايمة منشورات، مع تجاهل المنشورات اللي بياناتها ناقصة (null مش 0).",
+      "files": ["mcp-servers/instagram-mcp/stats.js"],
+      "context": "التفرقة بين null و 0 مهمة: null = البيانات مش متاحة، 0 = صفر حقيقي. متحسبش الـ null في المتوسط.",
+      "acceptance": [
+        "المنشور اللي بياناته null بيتشال من العدّ مش بيتحسب صفر",
+        "قايمة فاضية بترجّع null مش صفر",
+        "npm test أخضر"
+      ]
+    },
+    {
+      "worker": "agy",
+      "task": "اكتب توثيق للـ workflow بتاع الأبحاث: الأربع tools، إمتى تستخدم كل واحدة، وحدودها.",
+      "files": ["docs/research-workflow.md"],
+      "context": "الأدوات: research_topic · fetch_page · save_research_report · research_status. الصفحات اللي بتتبني بـ JavaScript بترجع quality: empty — ده حد معروف مش باگ.",
+      "acceptance": [
+        "كل tool ليها مثال",
+        "الحدود مكتوبة صراحةً مش مخبّية"
+      ]
+    }
+  ]
+}

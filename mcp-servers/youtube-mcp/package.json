@@ -1,0 +1,19 @@
+{
+  "name": "youtube-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for YouTube transcripts — CAIOS",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test/test-youtube.js && node test/test-ytdlp.js && node test/test-analysis.js",
+    "dogfood": "node dogfood.js",
+    "dogfood:analysis": "node dogfood-analysis.js"
+  },
+  "dependencies": {
+    "@caios/shared": "*",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

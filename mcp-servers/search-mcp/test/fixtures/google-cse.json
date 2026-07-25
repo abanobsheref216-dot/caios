@@ -1,0 +1,38 @@
+{
+  "_comment": "شكل response بتاع Google Custom Search API v1. لاحظ إن التاريخ **مش** في حقل من الدرجة الأولى — مدفون في pagemap بأسماء مختلفة حسب الـ schema اللي الموقع مستخدمه. النتيجة التانية بتستخدم article:published_time، التالتة بتستخدم newsarticle، والرابعة مفهاش تاريخ خالص.",
+  "kind": "customsearch#search",
+  "searchInformation": { "totalResults": "184000", "searchTime": 0.31 },
+  "items": [
+    {
+      "kind": "customsearch#result",
+      "title": "Model Context Protocol",
+      "link": "https://modelcontextprotocol.io/introduction",
+      "displayLink": "modelcontextprotocol.io",
+      "snippet": "MCP is an open protocol that standardizes how applications provide context to LLMs."
+    },
+    {
+      "title": "Introducing the Model Context Protocol \\ Anthropic",
+      "link": "https://www.anthropic.com/news/model-context-protocol",
+      "displayLink": "www.anthropic.com",
+      "snippet": "Today we're open-sourcing the Model Context Protocol (MCP).",
+      "pagemap": {
+        "metatags": [
+          { "og:title": "Introducing MCP", "article:published_time": "2024-11-25T10:00:00.000Z" }
+        ]
+      }
+    },
+    {
+      "title": "MCP servers roundup",
+      "link": "https://news.example.com/mcp-roundup",
+      "displayLink": "news.example.com",
+      "snippet": "A look at the growing ecosystem.",
+      "pagemap": { "newsarticle": [{ "datepublished": "2025-03-14" }] }
+    },
+    {
+      "title": "GitHub - modelcontextprotocol/servers",
+      "link": "https://github.com/modelcontextprotocol/servers",
+      "displayLink": "github.com",
+      "snippet": "Reference implementations for the Model Context Protocol."
+    }
+  ]
+}

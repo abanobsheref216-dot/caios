@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "obsidian": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/obsidian-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault"
+      }
+    },
+    "youtube": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/youtube-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault",
+        "YT_NOTE_FOLDER": "research/youtube"
+      }
+    },
+    "search": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/search-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault",
+        "SEARCH_NOTE_FOLDER": "research"
+      }
+    },
+    "research": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/research-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault",
+        "RESEARCH_NOTE_FOLDER": "research"
+      }
+    },
+    "instagram": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/instagram-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault",
+        "INSTAGRAM_NOTE_FOLDER": "social/instagram"
+      }
+    },
+    "linkedin": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/linkedin-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault",
+        "LINKEDIN_NOTE_FOLDER": "social/linkedin"
+      }
+    },
+    "caios-dashboard": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/dashboard-mcp/index.js"],
+      "env": {
+        "CAIOS_ROOT": "C:/path/to/your/caios-workspace"
+      }
+    }
+  }
+}

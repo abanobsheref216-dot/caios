@@ -1,0 +1,33 @@
+{
+  "_comment": "شكل response بتاع Brave web search — مبني على العقد الموثّق رسمياً. لاحظ إن النتايج تحت web.results مش results (ده الفرق عن الأخبار). آخر نتيجة من غير description عن قصد — بتختبر الرجوع لـ extra_snippets.",
+  "query": { "original": "model context protocol", "country": "us" },
+  "type": "search",
+  "web": {
+    "type": "search",
+    "results": [
+      {
+        "title": "Model Context Protocol",
+        "url": "https://modelcontextprotocol.io/introduction",
+        "description": "MCP is an open protocol that standardizes how applications provide context to LLMs.",
+        "page_age": "2024-11-25T00:00:00Z",
+        "profile": { "name": "modelcontextprotocol.io" },
+        "meta_url": { "hostname": "modelcontextprotocol.io" }
+      },
+      {
+        "title": "Introducing the Model Context Protocol",
+        "url": "https://www.anthropic.com/news/model-context-protocol",
+        "description": "Today we're open-sourcing the Model Context Protocol (MCP).",
+        "page_age": "2024-11-25T12:00:00Z",
+        "profile": { "name": "Anthropic" },
+        "meta_url": { "hostname": "www.anthropic.com" }
+      },
+      {
+        "title": "modelcontextprotocol/servers",
+        "url": "https://github.com/modelcontextprotocol/servers",
+        "description": "",
+        "extra_snippets": ["A collection of reference implementations for MCP."],
+        "meta_url": { "hostname": "github.com" }
+      }
+    ]
+  }
+}

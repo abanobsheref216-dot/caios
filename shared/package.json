@@ -1,0 +1,27 @@
+{
+  "name": "@caios/shared",
+  "version": "1.0.0",
+  "description": "Shared utilities across CAIOS MCP servers",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./paths": "./paths.js",
+    "./frontmatter": "./frontmatter.js",
+    "./text": "./text.js",
+    "./dashboard": "./dashboard.js",
+    "./memory": "./memory.js",
+    "./projects": "./projects.js",
+    "./team": "./team.js",
+    "./mode": "./mode.js"
+  },
+  "scripts": {
+    "test": "node test/test-shared.js && node test/test-dashboard.js && node test/test-memory.js && node test/test-projects.js && node test/test-team.js && node test/test-mode.js && node test/test-winspawn.js"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_README": "ده الـ config بتاعك الحقيقي + obsidian مدموج جواه. انسخ الملف ده لـ %APPDATA%\\Claude\\claude_desktop_config.json — مش claude_desktop_config.json اللي جنبه (ده فيه obsidian بس وهيمسحلك كل حاجة تانية).",
+  "_TODO": "بدّل REPLACE_WITH_NEW_TOKEN بالـ GitHub token الجديد بعد ما تلغي القديم من github.com/settings/tokens",
+
+  "mcpServers": {
+    "obsidian": {
+      "command": "node",
+      "args": ["C:/path/to/your/caios-workspace/mcp-servers/obsidian-mcp/index.js"],
+      "env": {
+        "VAULT_PATH": "C:/path/to/your/caios-workspace/vault"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "REPLACE_WITH_NEW_TOKEN"
+      }
+    }
+  },
+
+  "coworkUserFilesPath": "C:\\Users\\Abano\\OneDrive\\Documents\\Claude",
+
+  "preferences": {
+    "launchPreviewPersistedWorkspaces": [],
+    "launchPreviewSessionScopedSessions": [],
+    "coworkScheduledTasksEnabled": true,
+    "coworkHipaaRestricted": false,
+    "ccdScheduledTasksEnabled": true,
+    "sidebarMode": "chat",
+    "bypassPermissionsGateByAccount": {
+      "b4850333-9b01-4c10-a942-3d0d82caa0e9": true
+    },
+    "coworkWebSearchEnabled": true,
+    "coworkModelAutoFallbackByAccount": {
+      "b4850333-9b01-4c10-a942-3d0d82caa0e9": true
+    },
+    "keepAwakeEnabled": true,
+    "coworkOnboardingResumeStep": null,
+    "chicagoEnabled": true,
+    "remoteToolsDeviceName": "abanob-sheref",
+    "epitaxyPrefs": {
+      "starred-local-code-sessions": [],
+      "starred-cowork-spaces": [],
+      "starred-session-groups": [],
+      "dframe-local-slice": {
+        "pinnedOrder": [],
+        "homeProjectsPinnedOrder": []
+      },
+      "ccd-sessions-filter": {
+        "state": {
+          "selectedProjects": []
+        },
+        "version": 0
+      },
+      "desktop-frame.paneStore.v1": {
+        "state": {
+          "extraPanesByMode": {},
+          "colWeightsByMode": {},
+          "rowSplit": 0.5,
+          "draftNonce": 0
+        },
+        "version": 4
+      },
+      "dframe-group-scopes": {},
+      "epitaxy-perm-mode-acks.b4850333-9b01-4c10-a942-3d0d82caa0e9": [
+        "C:\\path\\to\\your\\caios-workspace:bypassPermissions"
+      ],
+      "epitaxy-folder-permission-mode.b4850333-9b01-4c10-a942-3d0d82caa0e9": {}
+    },
+    "bypassPermissionsOptInByAccount": {
+      "b4850333-9b01-4c10-a942-3d0d82caa0e9": true
+    },
+    "ccRemoteControlDefaultEnabled": true,
+    "dockBounceEnabled": true
+  }
+}

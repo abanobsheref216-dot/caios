@@ -1,0 +1,31 @@
+{
+  "workers": [
+    {
+      "name": "cursor",
+      "role": "Worker / UI & Integration Implementer",
+      "probe": "cursor --version",
+      "builtin": true,
+      "addedAt": null,
+      "retired": true,
+      "retiredAt": "2026-07-25T16:09:34.457Z"
+    },
+    {
+      "name": "codex",
+      "role": "Worker / Logic & Precision Implementer",
+      "probe": "codex --version",
+      "builtin": true,
+      "addedAt": null,
+      "retired": true,
+      "retiredAt": "2026-07-25T16:09:37.375Z"
+    },
+    {
+      "name": "agy",
+      "role": "QA / Antigravity Verification Gate",
+      "probe": "agy --version",
+      "builtin": true,
+      "addedAt": null,
+      "retired": true,
+      "retiredAt": "2026-07-25T16:09:40.453Z"
+    }
+  ]
+}
