@@ -91,7 +91,14 @@ for (const lvl of ['safe','medium','ultra']) {
 // ─── انحدار: ملفات المشروع الحقيقية ─────────────────────────────────
 console.log('\n📄 الملفات الحقيقية — الضغط لازم يصغّر مش يكبّر');
 for (const f of ['CLAUDE.md','memory/context.md','ARCHITECTURE.md','AGENTS.md']) {
-  const raw = fs2.readFileSync(new URL('../../'+f, import.meta.url),'utf8');
+  // 🔴 memory/context.md شخصي — مش موجود في نسخة عامة طازة (كل مستخدم
+  // بيبني بتاعه من memory/context.md.example). SKIP هنا مش فشل.
+  const target = new URL('../../'+f, import.meta.url);
+  if (!fs2.existsSync(target)) {
+    console.log(`  ⏭️  ${f} مش موجود — SKIP (طبيعي في نسخة عامة طازة)`);
+    continue;
+  }
+  const raw = fs2.readFileSync(target,'utf8');
   for (const lvl of ['safe','medium','ultra']) {
     const o = compressText(raw, lvl);
     const v = verifySubstance(raw, o);
